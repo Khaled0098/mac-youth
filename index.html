@@ -136,6 +136,9 @@ nav.links a.on{color:var(--green);background:var(--green-soft)}
   .hero .wrap{grid-template-columns:1fr;gap:48px}
   .float.f2{right:16px}
 }
+@media (max-width:640px){
+  .float.f2{position:static;margin-top:12px;width:100%;padding-right:16px}
+}
 @media (max-width:520px){
   .cta .btn{flex:1 1 100%}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -320,8 +323,7 @@ nav.links a.on{color:var(--green);background:var(--green-soft)}
 .gallery button:hover .cap,.gallery button:focus-visible .cap{opacity:1;transform:none}
 .gallery .play{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 .gallery .play svg{width:14px;height:14px;fill:#fff;margin-left:2px}
-@media (max-width:860px){.gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;gap:6px}.gallery .cap{display:none}.gallery button:nth-child(n){grid-column:auto;grid-row:auto}.gallery button:nth-child(1){grid-column:1/-1;grid-row:span 2}}
-@media (max-width:520px){.gallery{grid-auto-rows:112px}}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto;gap:8px}.gallery .cap{display:none}.gallery button:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:4/5}.gallery button:nth-child(1){grid-column:1/-1;aspect-ratio:361/280}}
 
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .video{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -334,7 +336,7 @@ nav.links a.on{color:var(--green);background:var(--green-soft)}
 .facade .p svg{width:26px;height:26px;fill:#111;margin-left:4px}
 .video p{padding:16px;font-size:.875rem;font-weight:600}
 .video p span{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
-@media (max-width:640px){.videos{margin-top:0}}
+@media (max-width:640px){.videos{margin-top:0}.videos.swipe{display:flex}}
 
 /* lightbox */
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);width:100%;overflow:visible}
@@ -758,15 +760,15 @@ footer a{color:var(--muted)}
     <div class="swipe-nav" data-for="vid-row" style="margin-top:36px"><div class="dots"></div><div class="arrows"><button type="button" class="prev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="next" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="videos swipe" id="vid-row">
       <div class="video reveal">
-        <button class="facade" type="button" data-embed="https://www.instagram.com/reel/Dcm-bdaBOEq/embed/" aria-label="Play video: Brothers' Summer Camp recap"><img src="media/Dcm-bdaBOEq.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></button>
+        <a class="facade" href="https://www.instagram.com/reel/Dcm-bdaBOEq/" target="_blank" rel="noopener" aria-label="Watch on Instagram: Brothers' Summer Camp recap"><img src="media/Dcm-bdaBOEq.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></a>
         <p>Brothers' Summer Camp recap<span>Cultus Lake, 2026</span></p>
       </div>
       <div class="video reveal" style="--d:.08s">
-        <button class="facade" type="button" data-embed="https://www.instagram.com/reel/DYPw9n1BRzs/embed/" aria-label="Play video: dawah training workshop"><img src="media/DYPw9n1BRzs.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></button>
+        <a class="facade" href="https://www.instagram.com/reel/DYPw9n1BRzs/" target="_blank" rel="noopener" aria-label="Watch on Instagram: dawah training workshop"><img src="media/DYPw9n1BRzs.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></a>
         <p>Dawah training workshop<span>With Sheikh Yusuf Chambers</span></p>
       </div>
       <div class="video reveal" style="--d:.16s">
-        <button class="facade" type="button" data-embed="https://www.instagram.com/reel/DVHqif4knah/embed/" aria-label="Play video: Ramadan reminder"><img src="media/DVHqif4knah.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></button>
+        <a class="facade" href="https://www.instagram.com/reel/DVHqif4knah/" target="_blank" rel="noopener" aria-label="Watch on Instagram: Ramadan reminder"><img src="media/DVHqif4knah.jpg" alt="" loading="lazy"><span class="p"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span></a>
         <p>Ramadan reminder series<span>What are we doing with our time?</span></p>
       </div>
     </div>
@@ -944,12 +946,6 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 
-/* video facades */
-$$('.facade').forEach(btn=>btn.addEventListener('click',()=>{
-  const f=document.createElement('iframe');
-  f.src=btn.dataset.embed; f.title=btn.getAttribute('aria-label'); f.allow='autoplay; encrypted-media'; f.loading='lazy';
-  btn.replaceWith(f);
-}));
 
 /* lightbox */
 const lb=$('#lb'), items=$$('#gal button'); let cur=0;
